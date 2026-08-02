@@ -1,0 +1,260 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.5px;
+}
+.menu {
+  background-color: #f9cdd5;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 15px 0;
+}
+
+.menu li {
+  margin: 0 15px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+
+.menu a:hover {
+  color: #c15a6d;
+}
+
+ :root {
+  --card-height: 400px;
+  --card-width: calc(var(--card-height) / 1.5);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  justify-content: center;
+  align-items: center;
+  background: #7a8450;
+}
+
+.cards-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.card {
+  width: var(--card-width);
+  height: var(--card-height);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 0 36px;
+  perspective: 2500px;
+  margin: 0 50px;
+  cursor: pointer;
+}
+
+.cards-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wrapper {
+  transition: all 0.5s;
+  position: absolute;
+  width: 100%;
+  z-index: -1;
+}
+
+.card:hover .wrapper {
+  transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
+  box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+  -webkit-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 2px 35px 32px -8px rgba(0, 0, 0, 0.75);
+}
+
+.wrapper::before,
+.wrapper::after {
+  content: "";
+  opacity: 0;
+  width: 100%;
+  height: 80px;
+  transition: all 0.5s;
+  position: absolute;
+  left: 0;
+}
+.wrapper::before {
+  top: 0;
+  height: 100%;
+  background-image: linear-gradient(
+    to top,
+    transparent 46%,
+    rgba(12, 13, 19, 0.5) 68%,
+    rgba(12, 13, 19) 97%
+  );
+}
+.wrapper::after {
+  bottom: 0;
+  opacity: 1;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 46%,
+    rgba(12, 13, 19, 0.5) 68%,
+    rgba(12, 13, 19) 97%
+  );
+}
+
+.card:hover .wrapper::before,
+.wrapper::after {
+  opacity: 1;
+}
+
+.card:hover .wrapper::after {
+  height: 120px;
+}
+
+.character {
+  width: 100%;
+  opacity: 0;
+  transition: all 0.5s;
+  position: absolute;
+  z-index: -1;
+}
+
+.card:hover .character {
+  opacity: 1;
+  transform: translate3d(0%, -30%, 100px);
+}
+
+.texto {
+  border: 2px solid #d66b7f;
+  border-radius: 8px;
+  padding: 54px;
+  background-color: #f9cdd5;
+  max-width: 500px;
+  margin: 30px auto;
+  transform: scale(0.95);
+  opacity: 0.85;
+  transition: transform 0.4s ease, opacity 0.4s ease, box-shadow 0.4s ease;
+  margin-top: 70px;
+  margin-bottom: 0px;
+  font-size: 18px;
+}
+
+.texto:hover {
+  transform: scale(1);
+  opacity: 1;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.titulo {
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  margin-top: 40px;
+  color: #f9cdd5;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.duvida-img {
+  width: 250px;
+  margin-top: 50px;
+  margin-bottom: 50px;
+  transition: transform 0.3s ease;
+}
+
+.duvida-img:hover {
+  animation: balancar 0.5s ease;
+}
+
+@keyframes balancar {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+  75% { transform: rotate(-6deg); }
+  100% { transform: rotate(0deg); }
+}
+
+	  .duo-imagens {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+  margin-bottom: 70px;
+}
+
+.duo-imagens img {
+  width: 230px;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.duo-imagens img:hover {
+  transform: scale(1.15);
+  position: relative;
+  z-index: 2;
+}
+
+.container {
+    text-align: center;
+    margin-top: 50px;
+}
+
+input, select, textarea {
+    font-size: 18px;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+textarea {
+    width: 300px;
+    height: 100px;
+    resize: none;
+}
+
+button {
+    font-size: 18px;
+    padding: 10px 20px;
+    margin: 15px 5px 0;
+}
+
+.container {
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 200px;
+    background-color: #f9cdd5;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.rodape{
+    text-align:center;
+    font-family: 'Cinzel', serif;
+    color: #f9cdd5;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
